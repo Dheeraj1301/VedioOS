@@ -37,6 +37,8 @@ urlpatterns = [
     path("orders/<uuid:project_id>/delivery/", delivery_action, name="delivery_action"),
     path("orders/<uuid:project_id>/messages/", message_post, name="message_post"),
     path("", views.landing, name="landing"),
+    path("robots.txt", TemplateView.as_view(template_name="seo/robots.txt", content_type="text/plain")),
+    path("sitemap.xml", TemplateView.as_view(template_name="seo/sitemap.xml", content_type="application/xml")),
     path("privacy/", TemplateView.as_view(template_name="privacy.html"), name="privacy"),
     path("landing/hero-video/", landing_views.landing_hero_video, name="landing_hero_video"),
     path("register/", views.register, name="register"),
