@@ -84,6 +84,7 @@ class PrivateResponseMiddleware:
                 "/login/",
                 "/register/",
                 "/verify-email/",
+                "/password-reset/",
             )
         ):
             response["Cache-Control"] = "no-store, private"

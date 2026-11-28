@@ -200,6 +200,14 @@ The runs reported no browser page errors or horizontal overflow. Screenshots rem
 
 ## Verification
 
+### Security review — 2026-11-28
+
+Password recovery routes now send private, no-store and no-index headers.
+The response-header middleware wraps early authentication and security responses.
+The connected PostgreSQL security audit found no public/browser grants or
+runtime role elevation flags across 58 tables. The Python lockfile audit and
+the production npm audit reported no known vulnerabilities.
+
 ### Production storage and checkout audit — 2026-11-08
 
 The live upload-removal failure was traced to a PostgreSQL locking query that joined the

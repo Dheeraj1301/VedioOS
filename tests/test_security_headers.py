@@ -8,6 +8,14 @@ from core.middleware import content_security_policy
 
 
 class ContentSecurityPolicyTests(TestCase):
+    def test_password_recovery_pages_are_private(self):
+        for path in ["/password-reset/", "/password-reset/code/", "/password-reset/new/"]:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response["Cache-Control"], "no-store, private")
+                self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+                self.assertIn("frame-ancestors 'none'", response["Content-Security-Policy"])
+
     def test_every_page_sends_a_strict_policy(self):
         for path in ["/", "/login/", "/register/", "/api/areas/client/"]:
             policy = self.client.get(path)["Content-Security-Policy"]
