@@ -933,7 +933,14 @@ if (landingPage) {
     const target = document.querySelector(hash);
     if (!target) return;
     const header = document.querySelector('.public-header');
+    // A pinned panel's visible position depends on where we are scrolling from.
+    const previousStyle = target.getAttribute('style');
+    target.style.position = 'relative';
+    target.style.inset = 'auto';
+    target.style.transform = 'none';
     const top = target.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 0) - 24;
+    if (previousStyle === null) target.removeAttribute('style');
+    else target.setAttribute('style', previousStyle);
     window.scrollTo({top: Math.max(0, top), behavior});
   };
 
